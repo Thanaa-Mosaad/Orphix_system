@@ -1,0 +1,241 @@
+/* إعدادات عامة */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg: #101316;
+    --panel: #202020;
+    --panel-border: #3b3d40;
+    --sidebar: #020719;
+    --text: #e7e9ee;
+    --muted: #9298a5;
+    --teal: #007d6d;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Cairo", sans-serif;
+    direction: rtl;
+}
+
+button, a {
+    font: inherit;
+}
+
+a {
+    text-decoration: none;
+}
+
+.app-shell,
+.app-container {
+    min-height: 100vh;
+    direction: ltr;
+}
+
+/* القائمة الجانبية */
+.sidebar {
+    position: fixed;
+    z-index: 5;
+    top: 0;
+    left: 0;
+    width: 295px;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--sidebar);
+    border-left: 1px solid #303545;
+    direction: ltr;
+    text-align: left;
+}
+
+.brand {
+    min-height: 101px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 20px 25px;
+    border-bottom: 1px solid #252b3b;
+}
+
+.brand-mark {
+    width: 51px;
+    height: 51px;
+    display: grid;
+    place-items: center;
+    border-radius: 15px;
+    background: #102923;
+    color: #56cbb4;
+    font-size: 28px;
+    line-height: 1;
+}
+
+.brand-copy h2 {
+    color: #f0f1f5;
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.brand-copy p {
+    color: #858b9b;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+/* عناصر القائمة */
+.side-nav {
+    display: grid;
+    gap: 8px;
+    padding: 16px 15px;
+}
+
+.nav-link {
+    min-height: 47px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 0 16px;
+    border-radius: 13px;
+    color: #9298a8;
+    font-size: 15px;
+    transition: 0.2s ease;
+}
+
+.nav-link:hover {
+    color: #fff;
+    background: #111a2c;
+}
+
+.nav-link.active {
+    color: #fff;
+    background: #007c6d;
+    font-weight: 700;
+}
+
+.nav-icon {
+    width: 22px;
+    text-align: center;
+    font-size: 19px;
+    line-height: 1;
+}
+
+.nav-count {
+    margin-right: auto;
+    width: 26px;
+    height: 26px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #172034;
+    color: #dce2ee;
+    font-size: 12px;
+}
+
+/* حالة قاعدة البيانات */
+.sidebar-status {
+    margin-top: auto;
+    padding: 20px 23px 28px;
+    color: #858b9b;
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+.status-heading {
+    color: #3cc6a6;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.status-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-left: 8px;
+    border-radius: 50%;
+    background: #21bd9b;
+}
+
+/* إزاحة المحتوى الرئيسي لعدم التداخل مع القائمة الجانبية */
+.main-area,
+.main-content {
+    margin-left: 295px;
+    margin-right: 0;
+    min-height: 100vh;
+}
+/* ============================= */
+/*       RESPONSIVE DESIGN       */
+/* ============================= */
+
+/* Tablets */
+@media (max-width: 992px) {
+
+    .sidebar {
+        width: 220px;
+    }
+
+    .main-area,
+    .main-content {
+        margin-left: 220px;
+    }
+
+    .brand {
+        padding: 15px;
+        gap: 10px;
+    }
+
+    .brand-copy h2 {
+        font-size: 17px;
+    }
+
+    .side-nav {
+        padding: 12px 10px;
+    }
+
+    .nav-link {
+        padding: 0 10px;
+        font-size: 14px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 576px) {
+
+    .sidebar {
+        width: 70px;
+        overflow: hidden;
+    }
+
+    .brand {
+        justify-content: center;
+        padding: 12px 5px;
+    }
+
+    .brand-copy,
+    .nav-link span:not(.nav-icon),
+    .sidebar-status {
+        display: none;
+    }
+
+    .side-nav {
+        padding: 12px 8px;
+    }
+
+    .nav-link {
+        justify-content: center;
+        padding: 0;
+    }
+
+    .nav-icon {
+        width: auto;
+    }
+
+    .main-area,
+    .main-content {
+        margin-left: 70px;
+        width: calc(100% - 70px);
+    }
+}

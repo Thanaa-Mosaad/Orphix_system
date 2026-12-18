@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Verification - Orphix</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='check.css') }}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <a href="{{ url_for('home') }}" class="back-link">
+            <span>→</span>
+            Back to Home Page
+        </a>
+
+        <h1>Admin Verification</h1>
+
+        <p class="subtitle">
+            Only the system administrator can create new accounts.
+            Please verify your identity first.
+        </p>
+
+        <!-- Flash Messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <p class="message {{ category }}">{{ message }}</p>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <section id="adminVerification">
+
+            <h2>Admin Authorization Verification</h2>
+
+            <form method="POST"
+                  action="{{ url_for('check') }}">
+
+                <div class="form-group">
+
+                    <label for="adminEmail">Admin Email</label>
+
+                    <input
+                        type="email"
+                        id="adminEmail"
+                        name="admin_email"
+                        placeholder="Enter admin email"
+                        required
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="adminPassword">Admin Password</label>
+
+                    <input
+                        type="password"
+                        id="adminPassword"
+                        name="admin_password"
+                        placeholder="Enter admin password"
+                        required
+                    >
+
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    Verify & Continue
+                </button>
+
+            </form>
+
+        </section>
+
+    </div>
+
+</body>
+</html>

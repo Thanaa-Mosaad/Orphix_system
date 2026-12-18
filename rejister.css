@@ -1,0 +1,163 @@
+/* General Settings */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Cairo', sans-serif;
+    min-height: 100vh;
+
+    background-image: url("./background2.jpeg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+    background-color: #101216;
+    color: #f0f0f0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 30px 15px;
+    overflow-x: hidden;
+}
+
+/* Register Form Container */
+.register-form {
+    width: 100%;
+    max-width: 650px;
+    padding: 35px 42px;
+
+    background: rgba(20, 30, 32, 0.9);
+
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    border-radius: 30px;
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.9);
+
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Form Title */
+.register-form h2 {
+    text-align: center;
+    font-size: 32px;
+    font-weight: 800;
+    color: #f5f5f5;
+    margin-bottom: 20px;
+}
+
+/* Labels */
+.register-form label {
+    display: block;
+    color: #e1e5eb;
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 7px;
+}
+
+/* Inputs and Select */
+.register-form input,
+.register-form select {
+    width: 100%;
+    height: 60px;
+
+    background-color: #242526;
+    border: 1px solid #484848;
+    border-radius: 17px;
+
+    padding: 0 17px;
+
+    color: #eeeeee;
+    font-family: 'Cairo', sans-serif;
+    font-size: 17px;
+
+    outline: none;
+    transition: 0.3s;
+}
+
+/* Placeholder */
+.register-form input::placeholder {
+    color: #85898d;
+}
+
+/* Focus */
+.register-form input:focus,
+.register-form select:focus {
+    border-color: #008c78;
+}
+
+/* Select */
+.register-form select {
+    appearance: none;
+    background-color: #353637;
+    cursor: pointer;
+}
+
+/* Select Options */
+.register-form select option {
+    background-color: #242526;
+    color: #ffffff;
+}
+
+/* Submit Button */
+.register-form button {
+    width: 100%;
+    height: 75px;
+
+    margin-top: 15px;
+
+    background-color: #006b5c;
+    color: white;
+
+    border: none;
+    border-radius: 18px;
+
+    font-family: 'Cairo', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.register-form button:hover {
+    background-color: #00816e;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+
+    .register-form {
+        padding: 30px 22px;
+        border-radius: 25px;
+    }
+
+    .register-form h2 {
+        font-size: 27px;
+    }
+
+    .register-form label {
+        font-size: 15px;
+    }
+
+    .register-form input,
+    .register-form select {
+        height: 55px;
+        font-size: 15px;
+    }
+
+    .register-form button {
+        height: 65px;
+        font-size: 19px;
+    }
+}

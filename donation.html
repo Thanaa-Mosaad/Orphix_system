@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Campaigns & Donations - Orphix</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='layout.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='donation.css') }}">
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-mark">♡</div>
+
+            <div class="brand-copy">
+                <h2>Orphix</h2>
+                <p>Dar Al Jannah Social Care</p>
+            </div>
+        </div>
+
+        <nav class="side-nav">
+
+            <a class="nav-link" href="/dashboard">
+                <span class="nav-icon">▦</span>
+                <span>Dashboard</span>
+            </a>
+
+            <a class="nav-link" href="/children">
+                <span class="nav-icon">♧</span>
+                <span>Children Records</span>
+            </a>
+
+            <a class="nav-link active" href="/donations">
+                <span class="nav-icon">▣</span>
+                <span>Campaigns & Donations</span>
+            </a>
+
+            <a class="nav-link" href="/health">
+                <span class="nav-icon">♧</span>
+                <span>Health & Education</span>
+            </a>
+
+            {% if is_admin %}
+                <a class="nav-link" href="{{ url_for('employees') }}">
+                <span class="nav-icon">♟</span>
+               <span>Employees</span>
+         </a>
+                {% endif %}
+
+
+           {% if is_admin %}
+              <a class="nav-link" href="{{ url_for('user_management') }}">
+                   <span class="nav-icon">♟</span>
+                   <span>User Management</span>
+       </a>
+             {% endif %}
+
+            <a class="nav-link" href="/donors">
+                <span class="nav-icon">♟</span>
+                <span>Donors</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-status">
+            <div class="status-heading">
+                <span class="status-dot"></span>
+                Database Active
+            </div>
+
+            <p>All records are saved in the database</p>
+        </div>
+
+    </aside>
+
+
+    <!-- Campaigns & Donations Page -->
+    <div class="campaigns-page">
+
+        <!-- Header -->
+        <header class="campaigns-header">
+
+            <div class="campaigns-page-heading">
+                <h1>Campaigns &amp; Donations</h1>
+                <p>Manage campaigns, record donations and sponsorships</p>
+            </div>
+
+           <div class="campaigns-header-actions">
+
+    <div class="campaigns-admin-profile">
+
+        <div class="campaigns-avatar">
+            {{ account_initials }}
+        </div>
+
+        <div class="campaigns-admin-info">
+
+            <strong>{{ account_name }}</strong>
+
+            <span>{{ account_role }}</span>
+
+        </div>
+
+    </div>
+
+    <a href="{{ url_for('logout') }}" class="campaigns-logout-btn">
+        <span class="campaigns-logout-icon">↪</span>
+        Logout
+    </a>
+
+</div>
+
+        </header>
+
+
+        <!-- Main Content -->
+        <main class="campaigns-content">
+
+            <!-- Flash Messages -->
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category }}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+
+            <!-- Toolbar -->
+           
+
+
+            <!-- Donations Table Card -->
+            <section class="campaigns-table-card">
+
+                <div class="campaigns-table-heading">
+                    <h2>Donations &amp; Sponsorships Records</h2>
+                    <p>All recorded donations are displayed below</p>
+                </div>
+
+
+                <!-- Donations Table -->
+                <div class="campaigns-table-wrapper" dir="ltr">
+
+                    <table class="campaigns-table" dir="ltr">
+
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Donor Name</th>
+                                <th>Amount</th>
+                                <th>Donation Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+
+                        <tbody id="donationsTableBody">
+
+                            {% for donation in donations %}
+
+                            <tr>
+
+                                <td class="date">
+                                    {{ donation.donation_id }}
+                                </td>
+
+                                <td class="campaigns-donor-name">
+                                    {{ donation.donor_name or donation.donor_id }}
+                                </td>
+
+                                <td class="campaigns-amount">
+                                    {{ "%.2f"|format(donation.amount|float) }}
+                                </td>
+
+                                <td class="date">
+                                    {{ donation.donation_date }}
+                                </td>
+
+                                <td>
+                                    <div class="action-buttons">
+                                         —
+                                    </div>
+                                </td>
+ 
+                            </tr>
+
+                            {% else %}
+
+                            <tr>
+                                <td colspan="5" class="empty-state">
+                                    No donations found
+                                </td>
+                            </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Health Care & Education | Orphix</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+        <!-- Shared Layout CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='layout.css') }}">
+
+    <!-- Page CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='health.css') }}">
+
+
+
+</head>
+
+<body>
+
+    <div class="app-shell">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="brand">
+
+                <div class="brand-mark">♡</div>
+
+                <div class="brand-copy">
+                    <h2>Orphix</h2>
+                    <p>Dar Al Jannah Social Care</p>
+                </div>
+
+            </div>
+
+
+            <!-- NAVIGATION -->
+            <nav class="side-nav">
+
+                <a class="nav-link" href="{{ url_for('dashboard') }}">
+                    <span class="nav-icon">▦</span>
+                    <span>Dashboard</span>
+                </a>
+
+                <a class="nav-link" href="{{ url_for('children') }}">
+                    <span class="nav-icon">♧</span>
+                    <span>Children Records</span>
+                </a>
+
+                <a class="nav-link" href="{{ url_for('donations') }}">
+                    <span class="nav-icon">▣</span>
+                    <span>Campaigns & Donations</span>
+                </a>
+
+                <a class="nav-link active" href="{{ url_for('health') }}">
+                    <span class="nav-icon">♧</span>
+                    <span>Health & Education</span>
+                </a>
+
+                 {% if is_admin %}
+                <a class="nav-link" href="{{ url_for('employees') }}">
+                <span class="nav-icon">♟</span>
+               <span>Employees</span>
+         </a>
+                {% endif %}
+
+
+                {% if is_admin %}
+
+                <a class="nav-link" href="{{ url_for('user_management') }}">
+                    <span class="nav-icon">♟</span>
+                    <span>User Management</span>
+                </a>
+
+                {% endif %}
+
+
+                <a class="nav-link" href="{{ url_for('donors') }}">
+                    <span class="nav-icon">♟</span>
+                    <span>Donors</span>
+                </a>
+
+            </nav>
+
+
+            <!-- DATABASE STATUS -->
+            <div class="sidebar-status">
+
+                <div class="status-heading">
+                    <span class="status-dot"></span>
+                    Database Active
+                </div>
+
+                <p>
+                    All updates are automatically saved in the database.
+                </p>
+
+            </div>
+
+        </aside>
+
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main-area">
+
+            <!-- HEADER -->
+            <header class="topbar">
+
+                <div class="page-heading">
+
+                    <h1>Health Care & Education</h1>
+
+                    <p>
+                        Track periodic medical examinations and academic performance
+                    </p>
+
+                </div>
+
+
+                <!-- USER ACCOUNT -->
+                <div class="account-area">
+
+                    <div class="account-card">
+
+    <div class="account-avatar">
+        {{ account_initials }}
+    </div>
+
+    <div class="account-copy">
+
+        <strong>
+            {{ account_name }}
+        </strong>
+
+        <span>
+            {{ account_role }}
+        </span>
+
+    </div>
+
+</div>
+
+
+                    <!-- LOGOUT -->
+                    <a href="{{ url_for('logout') }}"
+                       class="btn register-btn logout-btn">
+
+                        <span>↪</span>
+                        <span>Logout</span>
+
+                    </a>
+
+                </div>
+
+            </header>
+
+
+
+            <!-- PAGE CONTENT -->
+            <div class="dashboard-content">
+
+
+                <!-- TABS -->
+        <!-- TABS -->
+        <section class="action-bar">
+
+       <div class="tabs">
+
+        <!-- EDUCATION FIRST -->
+        <a href="{{ url_for('education') }}">
+            <button class="tab-btn" type="button">
+
+
+                <span>
+                    Educational & Academic Tracking
+                </span>
+
+            </button>
+        </a>
+
+        <!-- HEALTH SECOND -->
+        <a href="{{ url_for('health') }}">
+            <button class="tab-btn active" type="button">
+
+              
+
+                <span>
+                    Health Records & Examinations
+                </span>
+
+            </button>
+        </a>
+
+    </div>
+
+</section>
+
+
+
+                <!-- TOOLBAR -->
+                
+
+
+
+                <!-- HEALTH RECORDS TABLE -->
+                <section class="table-container">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th>Child Name</th>
+                                <th>Blood Type</th>
+                                <th>Chronic Diseases</th>
+                                <th>Last Medical Checkup</th>
+                                <th>Actions</th>
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody>
+
+                            {% for record in health_records|default([]) %}
+
+                            <tr>
+
+                                <td class="child-name">
+                                    {{ record['child_name'] }}
+                                </td>
+
+                                <td class="blood-type">
+                                    {{ record['blood_type'] or '—' }}
+                                </td>
+
+                                <td class="chronic-diseases">
+                                    {{ record['chronic_diseases'] or 'None' }}
+                                </td>
+
+                                <td class="date">
+                                    {{ record['checkup_date'] or '—' }}
+                                </td>
+
+                             <td>
+                               <div class="action-buttons">
+                                          —
+                               </div>
+                             </td>   
+
+                            </tr>
+
+                            {% else %}
+
+                            <tr>
+
+                                <td colspan="5">
+                                    No health records available yet.
+                                </td>
+
+                            </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </section>
+
+
+            </div>
+
+        </main>
+
+    </div>
+
+</body>
+
+</html>

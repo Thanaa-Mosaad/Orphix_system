@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Register New Donation</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='donateForm.css') }}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="form-container">
+
+        <h2>Register New Donation</h2>
+
+        <!-- Flash Messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <p class="message {{ category }}">
+                        {{ message }}
+                    </p>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <form action="{{ url_for('add_donation_form') }}"
+              method="POST">
+
+            <!-- Donor Selection -->
+            <div class="form-group">
+
+                <label for="donor_id">Donor</label>
+
+                <select id="donor_id"
+                        name="donor_id"
+                        required>
+
+                    <option value="">Select Donor</option>
+
+                    {% for donor in donors %}
+
+                    <option value="{{ donor.donor_id }}">
+                        {{ donor.name }} (ID: {{ donor.donor_id }})
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+            <!-- Donation Amount -->
+            <div class="form-group">
+
+                <label for="amount">Donation Amount</label>
+
+                <input
+                    type="number"
+                    id="amount"
+                    name="amount"
+                    step="0.01"
+                    min="0.01"
+                    required
+                    placeholder="0.00"
+                >
+
+            </div>
+
+            <!-- Donation Date -->
+            <div class="form-group">
+
+                <label for="donation_date">Donation Date</label>
+
+                <input
+                    type="date"
+                    id="donation_date"
+                    name="donation_date"
+                    required
+                >
+
+            </div>
+
+            <!-- Submit -->
+            <button type="submit" class="submit-btn">
+                Save Donation
+            </button>
+
+        </form>
+
+    </div>
+
+    <!-- Set Today's Date -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const dateInput = document.getElementById("donation_date");
+
+            const today = new Date();
+
+            const year = today.getFullYear();
+            const month = String(today.getMonth() + 1).padStart(2, "0");
+            const day = String(today.getDate()).padStart(2, "0");
+
+            dateInput.value = `${year}-${month}-${day}`;
+
+            dateInput.max = `${year}-${month}-${day}`;
+
+        });
+    </script>
+
+</body>
+</html>

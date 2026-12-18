@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login - Orphix</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='2login.css') }}">
+
+</head>
+
+<body>
+
+    <main class="main-container">
+
+        <div class="login-card">
+
+            <!-- Back to Home -->
+            <a href="{{ url_for('home') }}" class="back">
+                ← Back to Home
+            </a>
+
+            <h1>Login</h1>
+
+            <p class="welcome">
+                Welcome Back! Please enter your account details to continue.
+            </p>
+
+            <!-- Login Form -->
+            <form method="POST" action="{{ url_for('login') }}">
+
+                <div class="email-heading">
+                    <label for="email">Email Address</label>
+                </div>
+
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Enter your email address"
+                    name="email"
+                    required
+                    autocomplete="username"
+                >
+
+                <div class="password-heading">
+                    <label for="password">Password</label>
+                </div>
+
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Enter your password"
+                    name="password"
+                    required
+                    autocomplete="current-password"
+                >
+
+                <div class="remember">
+                    <label>
+                        <input type="checkbox" name="remember" value="1">
+                        Remember my log in details on this device
+                    </label>
+                </div>
+
+                <!-- Submit Login -->
+                <button type="submit" class="login-button">
+                    Log in
+                </button>
+
+            </form>
+
+            <div class="divider"></div>
+
+            <p class="register">
+                Don't have an account?
+                <a href="{{ url_for('check') }}">
+                    Contact your administrator
+                </a>
+            </p>
+
+            <!-- Login Error Message -->
+            {% with messages = get_flashed_messages() %}
+                {% if messages %}
+                    {% for message in messages %}
+                        <p class="error-message">
+                            {{ message }}
+                        </p>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+        </div>
+
+    </main>
+
+</body>
+</html>

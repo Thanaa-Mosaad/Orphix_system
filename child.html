@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Children Management - Orphix</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='layout.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='child.css') }}">
+
+</head>
+
+<body dir="ltr">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-mark">♡</div>
+
+            <div class="brand-copy">
+                <h2>Orphix</h2>
+                <p>Dar Al Jannah Social Care</p>
+            </div>
+        </div>
+
+        <nav class="side-nav">
+
+            <a class="nav-link" href="{{ url_for('dashboard') }}">
+                <span class="nav-icon">▦</span>
+                <span>Dashboard</span>
+            </a>
+
+            <a class="nav-link active" href="{{ url_for('children') }}">
+                <span class="nav-icon">♧</span>
+                <span>Children Records</span>
+            </a>
+
+            <a class="nav-link" href="{{ url_for('donations') }}">
+                <span class="nav-icon">▣</span>
+                <span>Campaigns & Donations</span>
+            </a>
+
+            <a class="nav-link" href="{{ url_for('health') }}">
+                <span class="nav-icon">♧</span>
+                <span>Health & Education</span>
+            </a>
+
+             {% if is_admin %}
+                <a class="nav-link" href="{{ url_for('employees') }}">
+                     <span class="nav-icon">♟</span>
+                      <span>Employees</span>
+                </a>
+                {% endif %}
+
+
+            {% if is_admin %}
+            <a class="nav-link" href="{{ url_for('user_management') }}">
+                <span class="nav-icon">♟</span>
+                <span>User Management</span>
+            </a>
+            {% endif %}
+
+            <a class="nav-link" href="{{ url_for('donors') }}">
+                <span class="nav-icon">♟</span>
+                <span>Donors</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-status">
+            <div class="status-heading">
+                <span class="status-dot"></span>
+                Database Active
+            </div>
+
+            <p>
+                All updates are saved in the database.
+            </p>
+        </div>
+
+    </aside>
+
+
+    <!-- Header -->
+    <header class="header" dir="ltr">
+
+        <div class="page-title">
+            <h1>Children Management</h1>
+            <p>Add, edit, and search records of children residing in the orphanage</p>
+        </div>
+
+       <div class="user-section">
+
+    <div class="user-profile">
+
+        <div class="avatar">
+            {{ account_initials }}
+        </div>
+
+        <div class="user-info">
+
+            <h3>
+                {{ account_name }}
+            </h3>
+
+            <span>
+                {{ account_role }}
+            </span>
+
+        </div>
+
+    </div>
+
+    <a href="{{ url_for('logout') }}" class="btn register-btn logout-btn">
+        <span>↪</span>
+        <span>Logout</span>
+        
+    </a>
+
+</div>
+
+    </header>
+
+
+    <!-- Main Content -->
+    <main class="container" dir="ltr">
+
+        <!-- Search and Filters -->
+        <section class="toolbar" dir="ltr">
+
+            <a href="{{ url_for('add_child') }}" class="btn register-btn add-btn">
+                + Add New Child
+            </a>
+
+            <form method="GET" action="{{ url_for('children') }}" class="filters">
+
+                <!-- نوع البحث -->
+                <select id="typeFilter" name="filter_type">
+                    <option value="name" {% if filter_type=='name' %}selected{% endif %}>
+                        Name
+                    </option>
+
+                    <option value="age" {% if filter_type=='age' %}selected{% endif %}>
+                        Age
+                    </option>
+                </select>
+
+                <!-- الجندر: يفضل مستقل -->
+                <select id="genderFilter" name="gender">
+                    <option value="">All Gender</option>
+
+                    <option value="Male" {% if gender=='Male' %}selected{% endif %}>
+                        Male
+                    </option>
+
+                    <option value="Female" {% if gender=='Female' %}selected{% endif %}>
+                        Female
+                    </option>
+                </select>
+
+                <!-- خانة البحث الواحدة -->
+                <div class="search-box">
+
+                    <input type="text" id="searchInput" name="search" placeholder="Search by child name..."
+                        value="{{ search or '' }}">
+
+                    <button type="submit" class="search-icon">
+                        ⌕
+                    </button>
+
+                </div>
+
+            </form>
+
+            <script>
+                const typeFilter = document.getElementById("typeFilter");
+                const searchInput = document.getElementById("searchInput");
+
+                function updateSearch() {
+                    if (typeFilter.value === "age") {
+                        searchInput.placeholder = "Search by age...";
+                        searchInput.type = "number";
+                    } else {
+                        searchInput.placeholder = "Search by child name...";
+                        searchInput.type = "text";
+                    }
+                }
+
+                typeFilter.addEventListener("change", updateSearch);
+                updateSearch();
+            </script>
+
+        </section>
+
+
+        <!-- Children Table -->
+     <section class="table-container" dir="ltr">
+
+    <table dir="ltr">
+
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Date of Birth</th>
+                <th>Admission Date</th>
+                <th>Gender</th>
+                <th>Room No.</th>
+                <th>Employee ID</th>
+                <th class="actions-th">Actions</th>
+            </tr>
+        </thead>
+
+        <tbody id="childrenTable">
+
+            {% for child in children %}
+
+            <tr>
+
+                <td class="child-id">
+                    {{ child.child_id }}
+                </td>
+
+                <td class="child-name">
+                    {{ child.name }}
+                </td>
+
+                <td>
+                    {{ child.date_of_birth or '—' }}
+                </td>
+
+                <td>
+                    {{ child.admission_date or '—' }}
+                </td>
+
+                <td>
+                    {{ child.gender or '—' }}
+                </td>
+
+                <td>
+                    {{ child.room_num if child.room_num is not none else '—' }}
+                </td>
+
+                <td>
+                    {{ child.employee_id if child.employee_id is not none else '—' }}
+                </td>
+
+                <td>
+                    <div class="actions">
+
+                        <form action="{{ url_for('edit_child', child_id=child['child_id']) }}" method="GET">
+                            <button class="edit" type="submit">
+                                Edit
+                            </button>
+                        </form>
+
+                        <form method="POST"
+                              action="{{ url_for('delete_child', child_id=child['child_id']) }}"
+                              onsubmit="return confirm('Are you sure you want to delete this child?');">
+                            <button class="delete" type="submit">
+                                Delete
+                            </button>
+                        </form>
+
+                        <form action="{{ url_for('view_child', child_id=child['child_id']) }}" method="GET">
+                            <button class="view" type="submit">
+                                View
+                            </button>
+                        </form>
+
+                    </div>
+                </td>
+
+            </tr>
+
+            {% else %}
+
+            <tr>
+                <td colspan="8">
+                    No children have been added yet.
+                </td>
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</section>
+
+        </section>
+
+    </main>
+
+</body>
+
+</html>

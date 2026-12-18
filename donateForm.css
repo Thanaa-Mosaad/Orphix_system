@@ -1,0 +1,117 @@
+* {
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    /* لون خلفية غامق بيشبه الصورة */
+    background-color: #1a1a1c; 
+    /* لو عندك صورة خلفية للسيستم تقدري تضيفيها هنا */
+    /* background-image: url('your-bg-image.jpg'); */
+    /* background-size: cover; */
+    /* background-position: center; */
+    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    color: #e0e0e0; /* لون النص الأساسي فاتح */
+}
+
+.form-container {
+    /* لون الكارت الغامق الشفاف شوية زي الصورة */
+    background-color: #242526; 
+    padding: 40px;
+    border-radius: 20px; /* حواف دائرية أكتر زي الصورة */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); /* ظل غامق */
+    width: 100%;
+    max-width: 500px;
+    border: 1px solid #3a3b3c; /* إطار خفيف جداً */
+}
+
+.form-container h2 {
+    text-align: center;
+    color: #ffffff;
+    margin-bottom: 10px;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+/* لو عايزة تضيفي جملة تحت العنوان زي "أهلاً بك مجدداً" */
+.form-container p.subtitle {
+    text-align: center;
+    color: #b0b3b8;
+    margin-bottom: 30px;
+    font-size: 14px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #e0e0e0; /* لون اللابل فاتح */
+    font-weight: 500;
+    font-size: 14px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px 15px;
+    /* خلفية الحقل غامقة زي الصورة */
+    background-color: #3a3b3c; 
+    border: 1px solid #3a3b3c;
+    border-radius: 8px; /* حواف دائرية للحقل */
+    font-size: 15px;
+    color: #ffffff; /* لون الكتابة اللي المستخدم بيكتبها أبيض */
+    transition: border-color 0.3s, background-color 0.3s;
+}
+
+/* شكل الحقل لما المستخدم يضغط عليه */
+.form-group input:focus {
+    border-color: #2dd4bf; /* لون التيل اللي في الزرار */
+    background-color: #242526; /* يفتح شوية */
+    outline: none;
+}
+
+/* تغيير لون الـ placeholder (النص اللي بيختفي) */
+.form-group input::placeholder {
+    color: #888c91;
+}
+
+/* تنسيق خاص لحقل المبلغ عشان يبقى من الشمال لليمين */
+.form-group input[type="number"] {
+    direction: ltr; 
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 14px;
+    /* لون الزرار التيل/الأخضر زي الصورة بالظبط */
+    background-color: #2dd4bf; 
+    color: #121212; /* لون الكتابة غامق عشان يبان على الأخضر */
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.1s;
+    margin-top: 10px;
+}
+
+.submit-btn:hover {
+    background-color: #14b8a6; /* لون أغمق شوية لما تقف عليه بالماوس */
+}
+
+.submit-btn:active {
+    transform: scale(0.98); /* تأثير بسيط لما تدوسي */
+}
+
+/* تعديل أيقونة التقويم في حقل التاريخ عشان تبان على الخلفية الغامقة */
+input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+    cursor: pointer;
+}

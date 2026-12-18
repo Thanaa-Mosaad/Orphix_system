@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Educational & Academic Tracking - Orphix</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='layout.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='education.css') }}">
+
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-mark">♡</div>
+
+            <div class="brand-copy">
+                <h2>Orphix</h2>
+                <p>Dar Al Jannah Social Care</p>
+            </div>
+        </div>
+
+        <nav class="side-nav">
+
+            <a class="nav-link" href="{{ url_for('dashboard') }}">
+                <span class="nav-icon">▦</span>
+                <span>Dashboard</span>
+            </a>
+
+            <a class="nav-link" href="{{ url_for('children') }}">
+                <span class="nav-icon">♧</span>
+                <span>Children Records</span>
+            </a>
+
+            <a class="nav-link" href="{{ url_for('donations') }}">
+                <span class="nav-icon">▣</span>
+                <span>Campaigns & Donations</span>
+            </a>
+
+            <a class="nav-link active" href="{{ url_for('education') }}">
+                <span class="nav-icon">♧</span>
+                <span>Health & Education</span>
+            </a>
+
+             {% if is_admin %}
+                <a class="nav-link" href="{{ url_for('employees') }}">
+                <span class="nav-icon">♟</span>
+               <span>Employees</span>
+         </a>
+                {% endif %}
+
+              {% if is_admin %}
+
+                <a class="nav-link" href="{{ url_for('user_management') }}">
+                    <span class="nav-icon">♟</span>
+                    <span>User Management</span>
+                </a>
+
+                {% endif %}
+
+            <a class="nav-link" href="{{ url_for('donors') }}">
+                <span class="nav-icon">♟</span>
+                <span>Donors</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-status">
+
+            <div class="status-heading">
+                <span class="status-dot"></span>
+                Database Active
+            </div>
+
+            <p>
+                Educational records are managed through the database.
+            </p>
+
+        </div>
+
+    </aside>
+
+
+    <div class="container">
+
+        <!-- Top Header -->
+        <header class="top-header">
+
+            <div class="header-title">
+                <h1>Health Care & Education</h1>
+                <p>Track periodic medical examinations and academic performance</p>
+            </div>
+
+            <div class="user-controls">
+
+    <div class="user-profile">
+
+        <div class="avatar">
+            {{ account_initials }}
+        </div>
+
+        <div class="user-info">
+
+            <span class="user-name">
+                {{ account_name }}
+            </span>
+
+            <span class="user-role">
+                {{ account_role }}
+            </span>
+
+        </div>
+
+    </div>
+
+    <a href="{{ url_for('logout') }}" class="campaigns-logout-btn">
+        <span class="campaigns-logout-icon">↪</span>
+        Logout
+    </a>
+
+</div>
+
+        </header>
+
+
+        <!-- Tabs Bar -->
+        <section class="action-bar">
+
+            <div class="tabs">
+
+                <a href="{{ url_for('health') }}" style="text-decoration: none;">
+                    <button class="tab-btn" type="button">
+                        
+                        <span>Health Records & Examinations</span>
+                    </button>
+                </a>
+
+                <a href="{{ url_for('education') }}" style="text-decoration: none;">
+                    <button class="tab-btn active" type="button">
+                        <span>Educational & Academic Tracking</span>
+                    </button>
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- Education Table -->
+        <div class="students-table-container">
+
+            <!-- Table Header -->
+            <div class="students-table-row students-table-header">
+
+                <div class="students-table-cell students-col-name">
+                    Child ID
+                </div>
+
+                <div class="students-table-cell students-col-school">
+                    Student Name
+                </div>
+
+                <div class="students-table-cell students-col-grade">
+                    School / Institution
+                </div>
+
+                <div class="students-table-cell students-col-attendance">
+                    Academic Year
+                </div>
+
+                <div class="students-table-cell students-col-rating">
+                    Academic Level
+                </div>
+
+                <div class="students-table-cell students-col-actions">
+                    Actions
+                </div>
+
+            </div>
+
+
+            <!-- Database Records -->
+            <div id="educationTableBody">
+
+                {% for record in education_records|default([]) %}
+
+                <div class="students-table-row">
+
+                    <div class="students-table-cell students-col-name">
+                        {{ record.child_id }}
+                    </div>
+
+                    <div class="students-table-cell students-col-school">
+                        {{ record.child_name|default('—') }}
+                    </div>
+
+                    <div class="students-table-cell students-col-grade">
+                        {{ record.school_name|default('—') }}
+                    </div>
+
+                    <div class="students-table-cell students-col-attendance">
+                        {{ record.academic_year|default('—') }}
+                    </div>
+
+                    <div class="students-table-cell students-col-rating">
+                        {{ record.academic_level|default('—') }}
+                    </div>
+
+                    <div class="students-table-cell students-col-actions">
+                        <span>—</span>
+                    </div>
+
+                </div>
+
+                {% else %}
+
+                <div class="empty-state">
+                    <p>No educational records available yet.</p>
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

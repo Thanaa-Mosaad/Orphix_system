@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employees & Staff Management</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='employ.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='layout.css') }}">
+</head>
+
+<body dir="ltr">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-mark">♡</div>
+            <div class="brand-copy">
+                <h2>Orphix</h2>
+                <p>Dar Al Jannah Social Care</p>
+            </div>
+        </div>
+
+        <nav class="side-nav">
+
+            <a class="nav-link" href="{{ url_for('dashboard') }}">
+                <span class="nav-icon">▦</span>
+                <span>Dashboard</span>
+            </a>
+
+            <a class="nav-link" href="{{ url_for('children') }}">
+                <span class="nav-icon">♧</span>
+                <span>Children Records</span>
+            </a>
+
+            <a class="nav-link" href="{{ url_for('donations') }}">
+                <span class="nav-icon">▣</span>
+                <span>Campaigns & Donations</span>
+            </a>
+
+            <a class="nav-link" href="{{ url_for('health') }}">
+                <span class="nav-icon">♧</span>
+                <span>Health & Education</span>
+            </a>
+
+            {% if is_admin %}
+                <a class="nav-link active" href="{{ url_for('employees') }}">
+                <span class="nav-icon">♟</span>
+               <span>Employees</span>
+         </a>
+                {% endif %}
+
+            {% if is_admin %}
+              <a class="nav-link" href="{{ url_for('user_management') }}">
+                   <span class="nav-icon">♟</span>
+                   <span>User Management</span>
+       </a>
+             {% endif %}
+
+            
+              <a class="nav-link" href="{{ url_for('donors') }}">
+                <span class="nav-icon">♟</span>
+                <span>Donors</span>
+              </a>
+            
+
+        </nav>
+
+        <div class="sidebar-status">
+            <div class="status-heading">
+                <span class="status-dot"></span>
+                Database Active
+            </div>
+
+            <p>All employee records are saved in the database.</p>
+        </div>
+
+    </aside>
+
+
+    <!-- Header -->
+    <header class="header" dir="ltr">
+
+        <div class="header-title">
+            <h1>Employees & Staff Management</h1>
+            <p>Manage your employees' names, phone numbers, and job titles</p>
+        </div>
+
+        <div class="user-section">
+
+    <div class="profile">
+
+        <div class="profile-icon">
+            {{ account_initials }}
+        </div>
+
+        <div class="profile-info">
+
+            <h3>{{ account_name }}</h3>
+
+            <span>
+                {{ account_role }}
+            </span>
+
+        </div>
+
+    </div>
+
+    <a href="{{ url_for('logout') }}" class="logout">↪ Logout</a>
+
+</div>
+
+    </header>
+
+
+    <!-- Main -->
+    <main class="container" dir="ltr">
+
+        <section class="toolbar" dir="ltr">
+
+            <form class="search-box" method="GET" action="{{ url_for('employees') }}">
+                <span class="search-icon">⌕</span>
+
+                <input
+                    type="text"
+                    name="search"
+                    value="{{ search|default('') }}"
+                    placeholder="Search by employee ID, name, phone, or job title..."
+                >
+               
+
+                <button type="submit" class="search-btn">
+                   <span>⌕</span>
+                      Search
+                 </button>
+             </form>
+
+            <a href="{{ url_for('add_employee') }}" class="add-button">
+                + Add New Employee
+            </a>
+
+        </section>
+
+
+        <section class="table-container" dir="ltr">
+
+            <table dir="ltr">
+
+                <thead>
+                    <tr>
+                        <th>Employee ID</th>
+                        <th>Name</th>
+                        <th>Phone</th>
+                        <th>Job Title</th>
+                        <th class="actions-th">Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="employeesTable">
+
+                    {% for employee in employees|default([]) %}
+
+                    <tr>
+
+                        <td class="employee-id">
+                            {{ employee.employee_id }}
+                        </td>
+
+                        <td class="employee-name">
+                            {{ employee.name }}
+                        </td>
+
+                        <td class="employee-phone">
+                            {{ employee.phone or '—' }}
+                        </td>
+
+                        <td class="employee-job">
+                            {{ employee.job_title or '—' }}
+                        </td>
+
+                        <td>
+                            <div class="actions">
+
+                                <a
+                                    class="action-btn edit"
+                                    href="{{ url_for('edit_employee', employee_id=employee.employee_id) }}"
+                                >
+                                    Edit
+                                </a>
+
+                                <form
+                                    method="POST"
+                                    action="{{ url_for('delete_employee', employee_id=employee.employee_id) }}"
+                                    onsubmit="return confirm('Are you sure you want to delete this employee?');"
+                                >
+                                    <button class="action-btn delete" type="submit">
+                                        Delete
+                                    </button>
+                                </form>
+
+                            </div>
+                        </td>
+
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+                        <td colspan="5" style="text-align: center;">
+                            No employees found.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,586 @@
+/* ==============================
+   HEALTH PAGE - GENERAL SETTINGS
+============================== */
+
+:root {
+    --bg-main: #13171a;
+    --bg-card: #1b2025;
+    --bg-hover: #22282e;
+    --border-color: #2a3038;
+    --text-primary: #f1f5f9;
+    --text-secondary: #8b949e;
+    --accent-teal: #1d7874;
+    --accent-teal-hover: #24928d;
+    --blood-color: #e05263;
+}
+
+* {
+    box-sizing: border-box;
+    font-family: 'Cairo', sans-serif;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    min-height: 100vh;
+    margin: 0;
+}
+
+.main-area {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* لتوسيط المحتوى الداخلي بشكل متساوي */
+}
+
+/* ==================================
+   TOP HEADER (يلزق في الـ Sidebar)
+================================== */
+
+.main-area .topbar {
+    min-height: 110px !important;
+    width: 100% !important; /* ياخد العرض كامل عشان يلزق في الـ sidebar */
+    padding: 20px 40px !important;
+    background: #202020 !important;
+    border-bottom: 1px solid #303136 !important;
+    margin: 0 0 30px 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 25px !important;
+    direction: ltr !important;
+    flex-direction: row !important;
+    transform: none !important; /* إلغاء الإزاحة */
+}
+
+.main-area .page-heading {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin-left: 0;
+}
+
+.main-area .page-heading h1 {
+    font-size: 24px !important;
+    font-weight: 700 !important;
+    margin: 0 0 4px 0 !important;
+    color: var(--text-primary);
+}
+
+.main-area .page-heading p {
+    font-size: 13px !important;
+    color: var(--text-secondary) !important;
+    margin: 0 !important;
+}
+
+.main-area .account-area {
+    display: flex !important;
+    align-items: center !important;
+    flex-direction: row !important;
+    gap: 15px !important;
+}
+
+.main-area .account-card {
+    display: flex !important;
+    align-items: center !important;
+    flex-direction: row !important;
+    gap: 10px !important;
+    background-color: var(--bg-card) !important;
+    padding: 6px 14px !important;
+    border-radius: 12px !important;
+    border: 1px solid var(--border-color) !important;
+}
+
+.main-area .account-avatar {
+    width: 34px !important;
+    height: 34px !important;
+    min-width: 34px;
+    background-color: #164e4b !important;
+    color: #2dd4bf !important;
+    border-radius: 50% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+}
+
+.main-area .account-copy {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 0 !important;
+}
+
+.main-area .account-copy strong {
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    color: var(--text-primary) !important;
+}
+
+.main-area .account-copy span {
+    font-size: 11px !important;
+    color: var(--text-secondary) !important;
+}
+
+.main-area .account-area .logout-btn {
+    background: #45383c !important;
+    color: #e58b9f !important;
+    border: none !important;
+    border-radius: 17px !important;
+    padding: 12px 18px !important;
+    font-family: inherit !important;
+    font-size: 15px !important;
+    font-weight: 700 !important;
+    cursor: pointer;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: 0.2s;
+}
+
+.main-area .account-area .logout-btn:hover {
+    background-color: rgba(224, 82, 99, 0.22) !important;
+}
+
+/* ==================================
+   ACTION BAR (نفس عرض الجدول بالظبط)
+================================== */
+
+.main-area .action-bar {
+    background-color: #202020 !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 14px !important;
+    padding: 14px 20px !important;
+    display: flex !important;
+    justify-content: flex-end !important; /* يخلي التبويبات على اليمين زي الصورة */
+    align-items: center !important;
+    width: 1200px!important; /* موحد مع الجدول */
+    max-width: 1200px !important; /* موحد مع الجدول */
+    margin: 0 auto 22px auto !important; /* توسيط تلقائي */
+    transform: none !important; /* إلغاء الإزاحة */
+}
+
+.main-area .tabs {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 15px !important;
+}
+
+.main-area .tabs a {
+    text-decoration: none !important;
+    display: inline-flex;
+}
+
+.main-area .tab-btn {
+    background: transparent !important;
+    border: none !important;
+    color: var(--text-secondary) !important;
+    padding: 9px 18px !important;
+    border-radius: 10px !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    cursor: pointer;
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    transition: 0.2s;
+}
+
+.main-area .tab-btn:hover {
+    color: var(--text-primary) !important;
+}
+
+.main-area .tab-btn.active {
+    background-color: #2c333a !important;
+    color: var(--text-primary) !important;
+}
+
+/* ==============================
+   HEALTH TABLE CONTAINER (نفس عرض الـ Action Bar)
+============================== */
+
+.table-container {
+    background-color: #202020;
+    border-radius: 15px;
+    width: 1200px; /* موحد مع الـ action-bar */
+    /* موحد مع الـ action-bar */
+    margin: 0 auto 40px auto; /* توسيط تلقائي */
+    overflow-x: auto;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    direction: ltr;
+    transform: none !important; /* إلغاء الإزاحة */
+    transform: translateX(10px);
+}
+
+/* ==============================
+   TABLE HEADER & BODY
+============================== */
+
+table {
+    width: 100%;
+    min-width: 850px;
+    border-collapse: collapse;
+    direction: ltr;
+    text-align: left;
+}
+
+thead {
+    background-color: #252525;
+    border-bottom: 1px solid var(--border-color);
+}
+
+th {
+    padding: 18px 20px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-secondary);
+    text-align: left;
+    white-space: nowrap;
+}
+
+td {
+    padding: 15px 20px;
+    font-size: 14px;
+    border-bottom: 1px solid var(--border-color);
+    color: #d1d5db;
+    text-align: left;
+    vertical-align: middle;
+}
+
+th:first-child,
+td:first-child {
+    padding-left: 28px;
+}
+
+th:last-child,
+td:last-child {
+    text-align: center;
+    padding-right: 28px;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+tbody tr {
+    transition: background-color 0.2s;
+}
+
+tbody tr:hover {
+    background-color: var(--bg-hover);
+}
+
+/* ==============================
+   HEALTH DATA & BUTTONS
+============================== */
+
+.child-name {
+    font-weight: 700;
+    color: #ffffff;
+    font-size: 14px;
+}
+
+.blood-type {
+    color: var(--blood-color);
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.3px;
+}
+
+.chronic-diseases {
+    color: #f87171;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.date {
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+.action-buttons,
+.row-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    white-space: nowrap;
+}
+
+.action-buttons form {
+    margin: 0;
+}
+
+.btn-delete,
+.delete-btn {
+    background-color: #463539;
+    color: #f28b9c;
+    border: none;
+    border-radius: 12px;
+    padding: 8px 16px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.btn-delete:hover,
+.delete-btn:hover {
+    background-color: #594146;
+}
+
+.btn-edit,
+.edit-btn {
+    background-color: #253d47;
+    color: #5bc0de;
+    border: none;
+    border-radius: 12px;
+    padding: 8px 18px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.btn-edit:hover,
+.edit-btn:hover {
+    background-color: #2f4d5a;
+}
+
+.btn-delete:active,
+.btn-edit:active {
+    transform: scale(0.97);
+}
+
+.empty-state,
+tbody td[colspan="5"] {
+    padding: 45px 20px;
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+/* ================= RESPONSIVE DESIGN ================= */
+
+/* Main layout */
+.main-area {
+    margin-left: 295px;
+    margin-right: 0;
+    width: auto;
+    min-width: 0;
+}
+
+.dashboard-content {
+    width: 100%;
+    min-width: 0;
+    padding: 0 30px 35px;
+}
+
+.main-area .action-bar,
+.table-container {
+    width: 100% !important;
+    max-width: 1400px !important;
+    margin: 0 auto 22px !important;
+    transform: none !important;
+}
+
+.main-area .tabs {
+    flex-wrap: wrap;
+}
+
+/* Small laptops */
+@media (max-width: 1200px) {
+    .main-area .topbar {
+        padding: 20px 24px !important;
+        gap: 15px !important;
+    }
+
+    .dashboard-content {
+        padding: 0 22px 30px;
+    }
+
+    .main-area .page-heading h1 {
+        font-size: 21px !important;
+    }
+
+    .main-area .action-bar {
+        padding: 12px 15px !important;
+    }
+}
+
+/* Tablets */
+@media (max-width: 992px) {
+    .main-area {
+        margin-left: 220px;
+    }
+
+    .main-area .topbar {
+        flex-wrap: wrap;
+        min-height: auto !important;
+        padding: 18px 20px !important;
+    }
+
+    .main-area .page-heading {
+        min-width: 0;
+    }
+
+    .main-area .page-heading p {
+        font-size: 12px !important;
+    }
+
+    .main-area .account-area {
+        flex-wrap: wrap;
+        gap: 10px !important;
+    }
+
+    .dashboard-content {
+        padding: 0 16px 25px;
+    }
+
+    .main-area .action-bar {
+        justify-content: flex-start !important;
+    }
+
+    .main-area .tabs {
+        gap: 8px !important;
+    }
+
+    .main-area .tab-btn {
+        padding: 9px 12px !important;
+        font-size: 13px !important;
+    }
+
+    .table-container {
+        overflow-x: auto;
+    }
+
+    table {
+        min-width: 850px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 576px) {
+    .main-area {
+        margin-left: 70px;
+        margin-right: 0;
+        width: auto;
+        min-width: 0;
+    }
+
+    .main-area .topbar {
+        min-height: auto !important;
+        padding: 15px 12px !important;
+        margin-bottom: 18px !important;
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 12px !important;
+    }
+
+    .main-area .page-heading h1 {
+        font-size: 18px !important;
+    }
+
+    .main-area .page-heading p {
+        font-size: 11px !important;
+    }
+
+    .main-area .account-area {
+        width: 100%;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 8px !important;
+    }
+
+    .main-area .account-card {
+        padding: 5px 9px !important;
+        gap: 8px !important;
+    }
+
+    .main-area .account-copy strong {
+        font-size: 11px !important;
+    }
+
+    .main-area .account-copy span {
+        font-size: 10px !important;
+    }
+
+    .main-area .account-area .logout-btn {
+        padding: 8px 11px !important;
+        font-size: 12px !important;
+    }
+
+    .dashboard-content {
+        padding: 0 10px 22px;
+    }
+
+    .main-area .action-bar {
+        padding: 12px 9px !important;
+        justify-content: center !important;
+    }
+
+    .main-area .tabs {
+        width: 100%;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 8px !important;
+    }
+
+    .main-area .tabs a {
+        width: 100%;
+    }
+
+    .main-area .tab-btn {
+        width: 100%;
+        justify-content: center;
+        padding: 10px 7px !important;
+        font-size: 11px !important;
+    }
+
+    .table-container {
+        width: 100% !important;
+        overflow-x: auto;
+        border-radius: 12px;
+    }
+
+    table {
+        min-width: 850px;
+    }
+
+    th,
+    td {
+        padding: 13px 12px;
+        font-size: 12px;
+    }
+}
+
+/* Very small phones */
+@media (max-width: 360px) {
+    .main-area .topbar {
+        padding: 12px 9px !important;
+    }
+
+    .main-area .page-heading h1 {
+        font-size: 16px !important;
+    }
+
+    .dashboard-content {
+        padding: 0 7px 20px;
+    }
+
+    .main-area .tab-btn {
+        font-size: 10px !important;
+    }
+}
+
+/* Large screens */
+@media (min-width: 1600px) {
+    .dashboard-content {
+        max-width: 1800px;
+        margin: 0 auto;
+        padding: 0 35px 40px;
+    }
+}

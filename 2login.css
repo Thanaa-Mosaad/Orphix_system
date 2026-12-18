@@ -1,0 +1,281 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+  body {
+    font-family: 'Cairo', sans-serif;
+    min-height: 100vh;
+    background-image: url("./background2.jpeg");
+    backdrop-filter: blur(2px);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    color: white;
+    overflow-x: hidden;
+}
+
+
+/* Header */
+
+.header {
+    background-color: #03091f;
+    min-height: 145px;
+    padding: 15px 20px;
+    border-bottom: 1px solid #29374d;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #00c9a7;
+}
+
+.logo span {
+    font-size: 28px;
+}
+
+.logo h3 {
+    font-size: 17px;
+}
+
+.design-steps,
+.steps {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 15px;
+}
+
+.design-steps button,
+.steps span {
+    background: transparent;
+    border: 1px solid #26334e;
+    color: #8e9bb0;
+    padding: 10px 14px;
+    border-radius: 12px;
+    font-size: 13px;
+}
+
+.design-steps .active {
+    background: #006b60;
+    color: white;
+    border-color: #00a58c;
+}
+
+.steps .selected {
+    background: #243849;
+    color: white;
+}
+
+/* Main */
+
+.main-container {
+    min-height: calc(100vh - 145px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 15px;
+}
+
+/* Login Card */
+
+.login-card {
+ width: 100%;
+    max-width: 650px;
+    padding: 35px 42px;
+    text-align: center;
+
+    background: rgba(20, 30, 32, 0.9);
+
+    border: 1px solid rgba(255, 255, 255, 0.45);
+
+    border-radius: 30px;
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    box-shadow: 0 15px 50px rgba(0,0,0,0.9);
+}
+
+.back {
+    display: block;
+    text-decoration: none;
+    color: #a5a5a5;
+    font-size: 14px;
+    margin-bottom: 35px;
+}
+
+.login-card h1 {
+    font-size: 29px;
+    margin-bottom: 8px;
+    color: #f4f4f4;
+}
+
+.welcome {
+    color: #aeb3ba;
+    font-size: 15px;
+    margin-bottom: 35px;
+    line-height: 1.8;
+}
+
+/* Form */
+
+form label {
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: #d6d9df;
+}
+
+form input[type="email"],
+form input[type="password"] {
+    width: 100%;
+    height: 54px;
+    background: #252729;
+    border: 1px solid #45494d;
+    border-radius: 14px;
+    padding: 0 18px;
+    color: white;
+    font-size: 15px;
+    outline: none;
+    margin-bottom: 20px;
+}
+
+form input:focus {
+    border-color: #008d78;
+}
+.email-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 2px;
+}
+
+.email-heading a {
+    color: #65a8d7;
+    font-size: 13px;
+    text-decoration: none;
+    margin-bottom: 10px;
+}
+
+.password-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 2px;
+}
+
+.password-heading a {
+    color: #65a8d7;
+    font-size: 13px;
+    text-decoration: none;
+    margin-bottom: 10px;
+}
+
+.remember {
+    margin: 0 0 22px;
+}
+
+.remember label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #adb2b9;
+    font-weight: normal;
+    font-size: 14px;
+}
+
+.remember input {
+    width: 18px;
+    height: 18px;
+    accent-color: #00b995;
+}
+
+/* Login Button */
+
+.login-button {
+    width: 100%;
+    height: 60px;
+    background: #006b5d;
+    color: white;
+    border: none;
+    border-radius: 14px;
+    font-size: 19px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.login-button:hover {
+    background: #008875;
+}
+
+/* Footer */
+
+.divider {
+    height: 1px;
+    background: #444;
+    margin: 28px 0 24px;
+}
+
+.register {
+    text-align: center;
+    color: #b0b0b0;
+    font-size: 14px;
+}
+
+.register a {
+    color: #00c9a7;
+    text-decoration: none;
+    font-weight: bold;
+    margin-right: 5px;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+
+    .header {
+        padding: 15px 10px;
+    }
+
+    .design-steps,
+    .steps {
+        gap: 5px;
+    }
+
+    .design-steps button,
+    .steps span {
+        padding: 8px;
+        font-size: 11px;
+    }
+
+    .main-container {
+        padding: 35px 15px;
+    }
+
+    .login-card {
+        padding: 30px 22px;
+        border-radius: 22px;
+    }
+
+    .login-card h1 {
+        font-size: 25px;
+    }
+
+    .welcome {
+        font-size: 13px;
+    }
+
+    .login-button {
+        font-size: 17px;
+    }
+}

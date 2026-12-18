@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Orphix - Main Dashboard</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='layout.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='dash.css') }}">
+
+</head>
+
+<body>
+
+    {% set total = total_children|default(0)|int %}
+    {% set under = under_six|default(0)|int %}
+    {% set middle = from_six_to_twelve|default(0)|int %}
+    {% set above = above_twelve|default(0)|int %}
+
+    {% set under_percent = (under / total * 100) if total > 0 else 0 %}
+    {% set middle_percent = (middle / total * 100) if total > 0 else 0 %}
+    {% set above_percent = (above / total * 100) if total > 0 else 0 %}
+
+
+    <div class="app-shell">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="brand">
+
+                <div class="brand-mark">♡</div>
+
+                <div class="brand-copy">
+                    <h2>Orphix</h2>
+                    <p>Dar Al Jannah Social Care</p>
+                </div>
+
+            </div>
+
+
+            <!-- Navigation -->
+            <nav class="side-nav">
+
+                <a class="nav-link active" href="{{ url_for('dashboard') }}">
+                    <span class="nav-icon">▦</span>
+                    <span>Dashboard</span>
+                </a>
+
+                <a class="nav-link" href="{{ url_for('children') }}">
+                    <span class="nav-icon">♧</span>
+                    <span>Children Records</span>
+                </a>
+
+                <a class="nav-link" href="{{ url_for('donations') }}">
+                    <span class="nav-icon">▣</span>
+                    <span>Campaigns & Donations</span>
+                </a>
+
+                <a class="nav-link" href="{{ url_for('health') }}">
+                    <span class="nav-icon">♧</span>
+                    <span>Health & Education</span>
+                </a>
+              {% if is_admin %}
+
+            {% if is_admin %}
+                <a class="nav-link" href="{{ url_for('employees') }}">
+                <span class="nav-icon">♟</span>
+               <span>Employees</span>
+         </a>
+                {% endif %}
+
+
+<a class="nav-link" href="{{ url_for('user_management') }}">
+    <span class="nav-icon">♟</span>
+    <span>User Management</span>
+</a>
+
+{% endif %}
+
+               
+
+                <a class="nav-link" href="{{ url_for('donors') }}">
+                    <span class="nav-icon">♟</span>
+                    <span>Donors</span>
+                </a>
+
+            </nav>
+
+
+            <!-- Database Status -->
+            <div class="sidebar-status">
+
+                <div class="status-heading">
+                    <span class="status-dot"></span>
+                    Database Active
+                </div>
+
+                <p>
+                    All updates are automatically saved in the database.
+                </p>
+
+            </div>
+
+        </aside>
+
+
+
+        <!-- MAIN AREA -->
+        <main class="main-area">
+
+
+            <!-- HEADER -->
+            <header class="topbar">
+
+                <div class="page-heading">
+
+                    <h1>Main Dashboard</h1>
+
+                    <p>
+                        Overview of performance indicators and children's
+                        status at the orphanage
+                    </p>
+
+                </div>
+
+
+                <!-- USER ACCOUNT -->
+                <div class="account-area">
+    <div class="account-card">
+
+        <div class="account-avatar">
+            {{ account_initials }}
+        </div>
+
+        <div class="account-copy">
+
+            <strong>
+                {{ account_name }}
+            </strong>
+
+            <span>
+                {{ account_role }}
+            </span>
+
+        </div>
+
+     </div>
+  
+
+
+                    <!-- LOGOUT -->
+                    <a href="{{ url_for('logout') }}"
+                       class="btn register-btn logout-btn">
+
+                        <span>↪</span>
+                        <span>Logout</span>
+
+                    </a>
+
+                </div>
+
+            </header>
+
+
+
+            <!-- DASHBOARD CONTENT -->
+            <div class="dashboard-content">
+
+
+                <!-- STATISTICS SECTION -->
+                <section class="stats-grid">
+
+
+                    <!-- TOTAL CHILDREN -->
+                    <article class="stat-card">
+
+                        <div class="stat-icon blue">
+                            ♧
+                        </div>
+
+                        <div class="stat-info">
+
+                            <p>Total Resident Children</p>
+
+                            <h2>
+                                {{ total }}
+                                <small>Children</small>
+                            </h2>
+
+                            <span class="positive">
+                                Registered Children
+                            </span>
+
+                        </div>
+
+                    </article>
+
+
+
+                    <!-- AGE DISTRIBUTION -->
+                    <article class="panel age-panel">
+
+                        <h2 class="panel-title">
+                            Age Group Distribution
+                        </h2>
+
+
+                        <!-- UNDER 6 YEARS -->
+                        <div class="age-row">
+
+                            <div class="age-label">
+
+                                <span>
+                                    Under 6 Years (Early Childhood)
+                                </span>
+
+                                <strong>
+                                    {{ under }} Children
+                                </strong>
+
+                            </div>
+
+                            <div class="mini-track">
+
+                                <span style="width: {{ under_percent }}%"></span>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <!-- FROM 6 TO 12 YEARS -->
+                        <div class="age-row">
+
+                            <div class="age-label">
+
+                                <span>
+                                    6 to 12 Years (Primary School)
+                                </span>
+
+                                <strong>
+                                    {{ middle }} Children
+                                </strong>
+
+                            </div>
+
+                            <div class="mini-track navy">
+
+                                <span style="width: {{ middle_percent }}%"></span>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <!-- ABOVE 12 YEARS -->
+                        <div class="age-row">
+
+                            <div class="age-label">
+
+                                <span>
+                                    Over 12 Years (Preparatory & Secondary)
+                                </span>
+
+                                <strong>
+                                    {{ above }} Children
+                                </strong>
+
+                            </div>
+
+                            <div class="mini-track">
+
+                                <span style="width: {{ above_percent }}%"></span>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+
+                    <!-- DONATIONS -->
+                    <article class="panel campaigns-panel">
+
+                        <div class="campaign">
+
+                            <div class="campaign-top">
+
+                                <strong>
+                                    Recorded Donations
+                                </strong>
+
+                                <span>
+                                    {{ total_donations|default(0) }}
+                                </span>
+
+                            </div>
+
+                            <p>
+                                Number of donations registered in the system
+                            </p>
+
+                            <div class="progress">
+                                <span style="width: 100%"></span>
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+                </section>
+
+
+
+                <!-- LATEST CHILDREN TABLE -->
+                <section class="panel children-panel">
+
+
+                    <!-- TABLE HEADER -->
+                    <div class="table-heading">
+
+                        <h2 class="panel-title">
+                            Latest Children Records
+                        </h2>
+
+                        <a href="{{ url_for('children') }}"
+                           class="panel-link">
+
+                            View All Records ←
+
+                        </a>
+
+                    </div>
+
+
+
+                    <!-- TABLE -->
+                    <div class="table-wrap">
+
+                        <table>
+
+                            <thead>
+
+                                <tr>
+                                    <th>Code</th>
+                                    <th>Child Name</th>
+                                    <th>Age</th>
+                                    <th>Educational Level</th>
+                                    <th>Sponsorship</th>
+                                    <th>Details</th>
+                                </tr>
+
+                            </thead>
+
+
+                            <tbody>
+
+                                {% for child in latest_children|default([]) %}
+
+                                <tr>
+
+                                    <td>
+                                        {{ child['child_id'] }}
+                                    </td>
+
+                                    <td>
+                                        {{ child['name'] }}
+                                    </td>
+
+                                    <td>
+                                        {{ child['age'] if child['age'] is not none else '—' }}
+                                    </td>
+
+                                    <td>
+                                        {{ child['education_level']|default('—', true) }}
+                                    </td>
+
+                                    <td>
+                                        {{ child['sponsorship_status']|default('—', true) }}
+                                    </td>
+
+                                    <td>
+                                        <a href="{{ url_for('view_child', child_id=child['child_id']) }}">
+                                        View Details
+                                           </a>
+                                    </td>
+                                </tr>
+
+                                {% else %}
+
+                                <tr>
+
+                                    <td colspan="6">
+                                        No children records available.
+                                    </td>
+
+                                </tr>
+
+                                {% endfor %}
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </section>
+
+
+            </div>
+
+        </main>
+
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,460 @@
+/* =================================
+   GENERAL SETTINGS
+================================= */
+
+:root {
+    --bg-main: #13171a;
+    --bg-card: #1b2025;
+    --bg-hover: #22282e;
+    --border-color: #2a3038;
+    --text-primary: #f1f5f9;
+    --text-secondary: #8b949e;
+    --accent-teal: #079d80;
+    --accent-teal-hover: #12b995;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Cairo', sans-serif;
+}
+
+body {
+    background: #101115;
+    color: #eeeeF1;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* =================================
+   MAIN PAGE
+================================= */
+
+.campaigns-page {
+    min-height: 100vh;
+    width: calc(100% - 260px);
+    margin-left: 260px;
+    background: #101115;
+    color: #eeeeF1;
+    direction: ltr;
+}
+
+/* =================================
+   HEADER
+================================= */
+
+.campaigns-header {
+    min-height: 110px;
+    width: 100%;
+    padding: 20px 36px;
+    background: #202020;
+    border-bottom: 1px solid #303136;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    direction: ltr;
+}
+
+.campaigns-page-heading h1 {
+    font-size: 24px;
+    font-weight: 700;
+    color: #f1f1f3;
+    transform: translateX(30px);
+}
+
+.campaigns-page-heading p {
+    margin-top: 6px;
+    font-size: 13px;
+    color: #a0a1a9;
+    transform: translateX(30px);
+}
+
+/* =================================
+   ADMIN PROFILE
+================================= */
+
+.campaigns-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.campaigns-admin-profile {
+    padding: 6px 14px;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    background: var(--bg-card);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.campaigns-avatar {
+    width: 34px;
+    height: 34px;
+    flex: 0 0 34px;
+    border-radius: 50%;
+    background: #164e4b;
+    color: #2dd4bf;
+    display: grid;
+    place-items: center;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.campaigns-admin-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    white-space: nowrap;
+}
+
+.campaigns-admin-info strong {
+    font-size: 13px;
+    color: #eeeeF1;
+}
+
+.campaigns-admin-info span {
+    font-size: 11px;
+    color: var(--text-secondary);
+}
+
+/* =================================
+   LOGOUT BUTTON
+================================= */
+
+.campaigns-logout-btn {
+    background: #45383c;
+    color: #e58b9f;
+    border: none;
+    border-radius: 14px;
+    padding: 10px 16px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.campaigns-logout-btn:hover {
+    background-color: rgba(224, 82, 99, 0.22);
+}
+
+.campaigns-logout-icon {
+    margin-right: 5px;
+    font-size: 15px;
+}
+/* =================================
+   MAIN CONTENT
+================================= */
+.campaigns-content {
+    width: 100%;
+    padding: 24px 32px 40px;
+}
+
+/* =================================
+   TOOLBAR
+================================= */
+
+.campaigns-toolbar {
+    min-height: 76px;
+    margin-bottom: 22px;
+    padding: 14px 20px;
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    background: #202020;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    width: 98%;
+    transform: translateX(30px);
+    direction: rtl;
+
+}
+
+.campaigns-primary-btn {
+    min-height: 44px;
+    padding: 0 20px;
+    border: none;
+    border-radius: 10px;
+    background: var(--accent-teal);
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.campaigns-primary-btn:hover {
+    background: var(--accent-teal-hover);
+}
+
+.campaigns-primary-btn span {
+    font-size: 18px;
+    line-height: 1;
+}
+
+/* =================================
+   TABLE CARD
+================================= */
+
+.campaigns-table-card {
+    width: 98%;
+    padding: 24px 24px 16px;
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    background: #202020;
+    overflow: hidden;
+    transform: translateX(30px);
+}
+
+/* =================================
+   TABLE HEADING
+================================= */
+
+.campaigns-table-heading {
+    margin-bottom: 20px;
+    text-align: left;
+    direction: ltr;
+}
+
+.campaigns-table-heading h2 {
+    margin-bottom: 6px;
+    color: #eeeeF1;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.campaigns-table-heading p {
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+/* =================================
+   TABLE
+================================= */
+
+.campaigns-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    direction: ltr;
+}
+
+.campaigns-table {
+    width: 100%;
+    border-collapse: collapse;
+    direction: ltr;
+    text-align: left;
+}
+
+.campaigns-table thead {
+    border-bottom: 1px solid var(--border-color);
+}
+
+.campaigns-table thead th {
+    padding: 15px 18px;
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+    text-align: left;
+}
+
+.campaigns-table tbody td {
+    padding: 16px 18px;
+    color: #d1d5db;
+    font-size: 14px;
+    white-space: nowrap;
+    border-bottom: 1px solid var(--border-color);
+    text-align: left;
+    vertical-align: middle;
+}
+
+.campaigns-table thead th:first-child,
+.campaigns-table tbody td:first-child {
+    padding-left: 20px;
+}
+
+.campaigns-table thead th:last-child,
+.campaigns-table tbody td:last-child {
+    text-align: right;
+    padding-right: 20px;
+}
+
+.campaigns-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.campaigns-table tbody tr:hover {
+    background-color: var(--bg-hover);
+}
+
+.campaigns-amount {
+    color: #19b895;
+    font-weight: 700;
+}
+
+.campaigns-donor-name {
+    color: #f0f0f2;
+    font-weight: 700;
+}
+
+.date {
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+/* ================= RESPONSIVE DESIGN ================= */
+
+/* Desktop */
+.campaigns-page {
+    width: auto;
+    margin-left: 295px;
+}
+
+.campaigns-table-card,
+.campaigns-toolbar {
+    width: 100%;
+    transform: none;
+}
+
+.campaigns-page-heading h1,
+.campaigns-page-heading p {
+    transform: none;
+}
+
+/* Small laptops */
+@media (max-width: 1200px) {
+    .campaigns-header {
+        padding: 20px 24px;
+        flex-wrap: wrap;
+    }
+
+    .campaigns-content {
+        padding: 24px 20px 35px;
+    }
+
+    .campaigns-table-card {
+        padding: 20px 16px;
+    }
+}
+
+/* Tablets */
+@media (max-width: 992px) {
+    .campaigns-page {
+        margin-left: 220px;
+    }
+
+    .campaigns-header {
+        gap: 15px;
+    }
+
+    .campaigns-page-heading h1 {
+        font-size: 21px;
+    }
+
+    .campaigns-table-wrapper {
+        overflow-x: auto;
+    }
+
+    .campaigns-table {
+        min-width: 700px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 576px) {
+    .campaigns-page {
+        margin-left: 70px;
+        width: auto;
+        min-width: 0;
+    }
+
+    .campaigns-header {
+        min-height: auto;
+        padding: 16px 12px;
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .campaigns-page-heading h1 {
+        font-size: 18px;
+    }
+
+    .campaigns-page-heading p {
+        font-size: 11px;
+    }
+
+    .campaigns-header-actions {
+        width: 100%;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .campaigns-admin-profile {
+        padding: 6px 9px;
+        min-width: 0;
+    }
+
+    .campaigns-admin-info strong {
+        font-size: 11px;
+    }
+
+    .campaigns-logout-btn {
+        padding: 8px 11px;
+        font-size: 12px;
+    }
+
+    .campaigns-content {
+        padding: 16px 10px 25px;
+    }
+
+    .campaigns-table-card {
+        padding: 16px 10px;
+    }
+
+    .campaigns-table-heading h2 {
+        font-size: 16px;
+    }
+
+    .campaigns-table-heading p {
+        font-size: 11px;
+    }
+
+    .campaigns-table {
+        min-width: 650px;
+    }
+}
+
+/* Very small phones */
+@media (max-width: 360px) {
+    .campaigns-header {
+        padding: 13px 9px;
+    }
+
+    .campaigns-content {
+        padding: 12px 7px 20px;
+    }
+
+    .campaigns-table-card {
+        padding: 13px 8px;
+    }
+
+    .campaigns-page-heading h1 {
+        font-size: 16px;
+    }
+}
+
+/* Large screens */
+@media (min-width: 1600px) {
+    .campaigns-content {
+        max-width: 1800px;
+        margin: 0 auto;
+        padding: 35px;
+    }
+}

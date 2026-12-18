@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Orphix - Care System</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='1style.css') }}">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+</head>
+<body>
+
+    <div class="background-overlay"></div>
+
+    <main class="container">
+
+        <div class="login-card">
+            <!-- Logo -->
+            <div class="logo">
+
+                <svg viewBox="0 0 100 100">
+
+                    <path
+                        d="M10 42 L50 10 L90 42"
+                        fill="none"
+                        stroke="#00b89f"
+                        stroke-width="7"
+                        stroke-linecap="round"/>
+
+                    <path
+                        d="M20 38 V85 M80 38 V85"
+                        stroke="#00b89f"
+                        stroke-width="7"
+                        fill="none"/>
+
+                    <path
+                        d="M50 75 C20 55 35 38 50 52 C65 35 80 55 50 75Z"
+                        fill="#00b89f"/>
+
+                </svg>
+
+            </div>
+            <!-- العنوان  -->
+            <h2 class="brand-name">Orphix</h2>
+
+            <p class="subtitle">
+                Administrative and Care Portal
+            </p>
+
+            <h1>
+                Orphix Orphanage Management System – Dar Al Jannah
+            </h1>
+
+            <p class="description">
+                A simple and integrated platform for managing children's affairs,
+                health and educational records, sponsorships,
+                and donations with accuracy and security.
+            </p>
+
+            <!-- Buttons -->
+            <div class="buttons">
+
+                <!-- Login -->
+                <a href="{{ url_for('login') }}"
+                   class="btn login-btn">
+
+                    <span>Log in to the System</span>
+                    <span class="icon">↪</span>
+
+                </a>
+
+                <!-- Create Account -->
+                <a href="{{ url_for('check') }}"
+                   class="btn register-btn">
+
+                    <span>Create a New Employee Account</span>
+                    <span class="icon">＋</span>
+
+                </a>
+
+            </div>
+
+            <!-- Footer -->
+            <div class="footer">
+
+                <span>Version 1.0</span>
+
+                <span class="dot"></span>
+
+                <span>Encrypted and Secure Data</span>
+
+                <span class="dot"></span>
+
+                <span>Continuous Technical Support</span>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</body>
+</html>
